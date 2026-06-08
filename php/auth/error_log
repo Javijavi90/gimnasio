@@ -1,0 +1,27 @@
+[12-May-2026 14:26:47 America/Santiago] GymApp DB error: SQLSTATE[42000] [1044] Access denied for user 'bddcoman_JJGestion_0x2'@'localhost' to database 'bddcoman_gimnasio'
+[12-May-2026 14:39:10 America/Santiago] GymApp DB error: SQLSTATE[42000] [1044] Access denied for user 'bddcoman_JJGimnasio_0X3'@'localhost' to database 'bddcoman_gimnasio'
+[12-May-2026 14:39:10 America/Santiago] GymApp DB error: SQLSTATE[42000] [1044] Access denied for user 'bddcoman_JJGimnasio_0X3'@'localhost' to database 'bddcoman_gimnasio'
+[12-May-2026 14:39:11 America/Santiago] GymApp DB error: SQLSTATE[42000] [1044] Access denied for user 'bddcoman_JJGimnasio_0X3'@'localhost' to database 'bddcoman_gimnasio'
+[12-May-2026 14:39:12 America/Santiago] GymApp DB error: SQLSTATE[42000] [1044] Access denied for user 'bddcoman_JJGimnasio_0X3'@'localhost' to database 'bddcoman_gimnasio'
+[12-May-2026 14:39:12 America/Santiago] GymApp DB error: SQLSTATE[42000] [1044] Access denied for user 'bddcoman_JJGimnasio_0X3'@'localhost' to database 'bddcoman_gimnasio'
+[12-May-2026 14:39:12 America/Santiago] GymApp DB error: SQLSTATE[42000] [1044] Access denied for user 'bddcoman_JJGimnasio_0X3'@'localhost' to database 'bddcoman_gimnasio'
+[12-May-2026 14:39:13 America/Santiago] GymApp DB error: SQLSTATE[42000] [1044] Access denied for user 'bddcoman_JJGimnasio_0X3'@'localhost' to database 'bddcoman_gimnasio'
+[12-May-2026 14:39:13 America/Santiago] GymApp DB error: SQLSTATE[42000] [1044] Access denied for user 'bddcoman_JJGimnasio_0X3'@'localhost' to database 'bddcoman_gimnasio'
+[12-May-2026 14:40:39 America/Santiago] GymApp DB error: SQLSTATE[42000] [1044] Access denied for user 'bddcoman_JJGimnasio_0X3'@'localhost' to database 'bddcoman_gimnasio'
+[12-May-2026 14:41:02 America/Santiago] GymApp DB error: SQLSTATE[42000] [1044] Access denied for user 'bddcoman_JJGimnasio_0X3'@'localhost' to database 'bddcoman_gimnasio'
+[12-May-2026 14:41:17 America/Santiago] GymApp DB error: SQLSTATE[42000] [1044] Access denied for user 'bddcoman_JJGimnasio_0X3'@'localhost' to database 'bddcoman_gimnasio'
+[12-May-2026 14:41:45 America/Santiago] GymApp DB error: SQLSTATE[42000] [1044] Access denied for user 'bddcoman_JJGimnasio_0X3'@'localhost' to database 'bddcoman_gimnasio'
+[18-May-2026 18:00:58 UTC] PHP Warning:  syntax error, unexpected '=' in /home/bddcoman/public_html/gimnasio/.env on line 1
+ in /home/bddcoman/public_html/gimnasio/php/config.php on line 35
+[18-May-2026 18:12:25 UTC] PHP Warning:  syntax error, unexpected '=' in /home/bddcoman/public_html/gimnasio/.env on line 1
+ in /home/bddcoman/public_html/gimnasio/php/config.php on line 35
+[18-May-2026 14:12:25 America/Santiago] GymApp DB error: SQLSTATE[28000] [1045] Access denied for user 'bddcoman'@'localhost' (using password: NO)
+[18-May-2026 18:12:33 UTC] PHP Warning:  syntax error, unexpected '=' in /home/bddcoman/public_html/gimnasio/.env on line 1
+ in /home/bddcoman/public_html/gimnasio/php/config.php on line 35
+[18-May-2026 14:12:33 America/Santiago] GymApp DB error: SQLSTATE[28000] [1045] Access denied for user 'bddcoman'@'localhost' (using password: NO)
+[18-May-2026 18:14:28 UTC] PHP Warning:  syntax error, unexpected '=' in /home/bddcoman/public_html/gimnasio/.env on line 1
+ in /home/bddcoman/public_html/gimnasio/php/config.php on line 35
+[18-May-2026 14:14:28 America/Santiago] GymApp DB error: SQLSTATE[28000] [1045] Access denied for user 'bddcoman'@'localhost' (using password: NO)
+[18-May-2026 18:32:33 UTC] PHP Warning:  syntax error, unexpected '=' in /home/bddcoman/public_html/gimnasio/.env on line 1
+ in /home/bddcoman/public_html/gimnasio/php/config.php on line 35
+[18-May-2026 14:32:33 America/Santiago] GymApp DB error: SQLSTATE[28000] [1045] Access denied for user 'bddcoman'@'localhost' (using password: NO)

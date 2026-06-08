@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Gimnasio IronLab — Transforma tu cuerpo, supera tus límites. Clases de funcional, spinning, yoga, boxeo y más. Confirmación de asistencia vía WhatsApp.">
+<title>IronLab — Gimnasio Premium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/landing.css">
+<link rel="stylesheet" href="css/calendario.css">
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-brand">
+      <span class="brand-icon">🏋️</span>
+      <span class="brand-name">IronLab</span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#calendario">Reservar</a></li>
+      <li><a href="#clases">Clases</a></li>
+      <li><a href="#equipos">Equipos</a></li>
+      <li><a href="#entrenadores">Entrenadores</a></li>
+      <li><a href="#planes">Planes</a></li>
+      <li><a href="#whatsapp">WhatsApp</a></li>
+    </ul>
+    <a href="dashboard.php" class="nav-cta">Acceso Admin</a>
+    <button class="nav-toggle" id="nav-toggle" onclick="toggleNav()">☰</button>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-particles" id="particles"></div>
+    <div class="hero-overlay"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">🔥 Transforma tu cuerpo</div>
+    <h1 class="hero-title">Supera <span class="text-accent">tus límites</span><br>en IronLab</h1>
+    <p class="hero-sub">El gimnasio donde cada entrenamiento cuenta. Clases de alto rendimiento, instructores certificados y un sistema de gestión inteligente vía WhatsApp.</p>
+    <div class="hero-actions">
+      <a href="#calendario" class="btn-hero">Reservar clase</a>
+      <a href="#clases" class="btn-hero-ghost">Nuestras Clases</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="stat-num">500+</span><span class="stat-label">Socios activos</span></div>
+      <div class="hero-stat"><span class="stat-num">12</span><span class="stat-label">Clases semanales</span></div>
+      <div class="hero-stat"><span class="stat-num">8</span><span class="stat-label">Instructores</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CALENDARIO SEMANAL ===== -->
+<section class="section cal-section" id="calendario">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Reserva online</span>
+      <h2 class="section-title">Calendario de <span class="text-accent">clases</span></h2>
+      <p class="section-sub">Semana en curso (7 días desde hoy). Haz clic en una clase para inscribirte. Te enviaremos recordatorio por WhatsApp para confirmar con <strong>SI</strong> o <strong>NO</strong>.</p>
+    </div>
+
+    <div class="cal-toolbar">
+      <p class="cal-rango">Semana: <strong id="cal-rango-texto">—</strong></p>
+      <div>
+        <button type="button" class="btn-cal" id="btn-cal-login">Identificarme</button>
+        <button type="button" class="btn-cal-ghost" id="btn-cal-logout" style="display:none">Cerrar sesión</button>
+      </div>
+    </div>
+
+    <div class="cal-socio-bar" id="cal-socio-bar" style="display:none">
+      <span>Hola, <strong id="cal-socio-nombre"></strong></span>
+      <span class="plan-badge" id="cal-socio-plan"></span>
+    </div>
+
+    <div class="cal-wrap">
+      <div class="cal-grid" id="cal-grid">
+        <div class="cal-loading" style="grid-column:1/-1">Cargando calendario…</div>
+      </div>
+    </div>
+
+    <div class="cal-leyenda">
+      <span class="ley-disponible">Disponible</span>
+      <span class="ley-inscrito">Ya inscrito</span>
+      <span class="ley-lleno">Sin cupo</span>
+    </div>
+  </div>
+</section>
+
+<!-- Modal: autenticación socio -->
+<div class="cal-modal-overlay" id="modal-auth">
+  <div class="cal-modal">
+    <h3>Identifícate</h3>
+    <p class="sub">Usa tu <strong>RUT</strong> y los <strong>últimos 4 dígitos</strong> del teléfono registrado en el gimnasio (el mismo donde recibes WhatsApp).</p>
+    <div class="form-group">
+      <label for="input-rut">RUT</label>
+      <input type="text" id="input-rut" placeholder="12.345.678-9" autocomplete="username">
+    </div>
+    <div class="form-group">
+      <label for="input-pin">Últimos 4 dígitos del teléfono</label>
+      <input type="password" id="input-pin" maxlength="4" inputmode="numeric" pattern="[0-9]{4}" placeholder="••••" autocomplete="current-password">
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cal" id="btn-auth-submit">Entrar</button>
+      <button type="button" class="btn-cal-ghost" data-close-modal="modal-auth">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: confirmar inscripción -->
+<div class="cal-modal-overlay" id="modal-inscripcion">
+  <div class="cal-modal">
+    <h3 id="modal-inscripcion-titulo">Inscribirse</h3>
+    <p class="sub">Al inscribirte recibirás recordatorios por WhatsApp para confirmar o cancelar tu asistencia.</p>
+    <div class="clase-detalle" id="modal-inscripcion-detalle"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cal" id="btn-confirmar-inscripcion">Confirmar inscripción</button>
+      <button type="button" class="btn-cal-ghost" data-close-modal="modal-inscripcion">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CLASES ===== -->
+<section class="section" id="clases">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Actividades</span>
+      <h2 class="section-title">Nuestras <span class="text-accent">Clases</span></h2>
+      <p class="section-sub">Diseñadas para todos los niveles, desde principiantes hasta atletas avanzados.</p>
+    </div>
+    <div class="clases-grid">
+      <div class="clase-card">
+        <div class="clase-icon">⚡</div>
+        <div class="clase-badge badge-manana">Mañana · Plan Bronce/Plata/Oro</div>
+        <h3>Funcional</h3>
+        <p>Entrenamiento de alta intensidad que trabaja todo el cuerpo con ejercicios funcionales. Mejora tu resistencia, fuerza y coordinación.</p>
+        <div class="clase-meta"><span>⏱ 60 min</span><span>👥 15 cupos</span><span>📅 Lun–Vie</span></div>
+      </div>
+      <div class="clase-card">
+        <div class="clase-icon">🚴</div>
+        <div class="clase-badge badge-manana">Mañana · Plan Bronce/Plata/Oro</div>
+        <h3>Spinning</h3>
+        <p>Ciclismo indoor de alta energía con música motivacional. Quema calorías y mejora tu capacidad cardiovascular.</p>
+        <div class="clase-meta"><span>⏱ 60 min</span><span>👥 20 cupos</span><span>📅 Lun/Mié/Vie</span></div>
+      </div>
+      <div class="clase-card">
+        <div class="clase-icon">🧘</div>
+        <div class="clase-badge badge-manana">Mañana · Plan Bronce/Plata/Oro</div>
+        <h3>Yoga</h3>
+        <p>Equilibra cuerpo y mente. Sesiones para todos los niveles enfocadas en flexibilidad, respiración y bienestar.</p>
+        <div class="clase-meta"><span>⏱ 60 min</span><span>👥 12 cupos</span><span>📅 Mar/Jue/Sáb</span></div>
+      </div>
+      <div class="clase-card">
+        <div class="clase-icon">🥊</div>
+        <div class="clase-badge badge-tarde">Tarde · Plan Plata/Oro</div>
+        <h3>Boxeo</h3>
+        <p>Fundamentos del arte del boxeo combinados con cardio explosivo. Aprende técnica y quema grasa al mismo tiempo.</p>
+        <div class="clase-meta"><span>⏱ 60 min</span><span>👥 10 cupos</span><span>📅 Lun/Mié/Vie</span></div>
+      </div>
+      <div class="clase-card">
+        <div class="clase-icon">🏆</div>
+        <div class="clase-badge badge-tarde">Tarde · Plan Plata/Oro</div>
+        <h3>CrossFit</h3>
+        <p>Entrenamiento de alto rendimiento que combina levantamiento, gimnasia y cardio. Para quienes buscan el máximo.</p>
+        <div class="clase-meta"><span>⏱ 60 min</span><span>👥 12 cupos</span><span>📅 Lun–Vie</span></div>
+      </div>
+      <div class="clase-card">
+        <div class="clase-icon">💃</div>
+        <div class="clase-badge badge-noche">Noche · Plan Oro</div>
+        <h3>Zumba</h3>
+        <p>Baile fitness para todas las edades. Diviértete quemando calorías al ritmo de la música latina.</p>
+        <div class="clase-meta"><span>⏱ 60 min</span><span>👥 25 cupos</span><span>📅 Mar/Jue</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EQUIPOS ===== -->
+<section class="section bg-dark" id="equipos">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Instalaciones</span>
+      <h2 class="section-title">Equipos de <span class="text-accent">Alto Rendimiento</span></h2>
+      <p class="section-sub">Máquinas de última generación para maximizar tu entrenamiento.</p>
+    </div>
+    <div class="equipos-grid">
+      <div class="equipo-item">
+        <div class="equipo-icon">🏋️</div>
+        <h4>Área de Pesas Libres</h4>
+        <p>Mancuernas de 1 a 50 kg, barras olímpicas, discos y racks de potencia profesionales.</p>
+      </div>
+      <div class="equipo-item">
+        <div class="equipo-icon">🚴</div>
+        <h4>Sala de Cardio</h4>
+        <p>Bicicletas de spinning, cintas de correr, elípticas y remos de última generación.</p>
+      </div>
+      <div class="equipo-item">
+        <div class="equipo-icon">💪</div>
+        <h4>Máquinas Guiadas</h4>
+        <p>Press de banca, jalón, leg press, extensores y más de 30 máquinas especializadas.</p>
+      </div>
+      <div class="equipo-item">
+        <div class="equipo-icon">🤸</div>
+        <h4>Zona Funcional</h4>
+        <p>TRX, kettlebells, battle ropes, cajas pliométricas y espacio abierto para WODs.</p>
+      </div>
+      <div class="equipo-item">
+        <div class="equipo-icon">🥊</div>
+        <h4>Ring de Boxeo</h4>
+        <p>Ring reglamentario, sacos de golpe, guantes y equipamiento completo para boxeo.</p>
+      </div>
+      <div class="equipo-item">
+        <div class="equipo-icon">🧘</div>
+        <h4>Sala de Yoga</h4>
+        <p>Sala climatizada con mats premium, bloques, correas y accesorios de meditación.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ENTRENADORES ===== -->
+<section class="section" id="entrenadores">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Nuestro equipo</span>
+      <h2 class="section-title">Instructores <span class="text-accent">Certificados</span></h2>
+      <p class="section-sub">Profesionales comprometidos con tu transformación y seguridad.</p>
+    </div>
+    <div class="trainers-grid">
+      <div class="trainer-card">
+        <div class="trainer-avatar">CT</div>
+        <h4>Carlos Torres</h4>
+        <span class="trainer-esp">Funcional &amp; CrossFit</span>
+        <p>Especialista en entrenamiento funcional con más de 8 años de experiencia. Certificado en CrossFit Level 2.</p>
+        <div class="trainer-tags">
+          <span>CrossFit L2</span><span>Funcional</span><span>HIIT</span>
+        </div>
+      </div>
+      <div class="trainer-card">
+        <div class="trainer-avatar" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)">AR</div>
+        <h4>Ana Rodríguez</h4>
+        <span class="trainer-esp">Spinning &amp; Cardio</span>
+        <p>Instructora certificada de Spinning con especialización en entrenamiento cardiovascular y resistencia.</p>
+        <div class="trainer-tags">
+          <span>Spinning</span><span>Cardio</span><span>RPM</span>
+        </div>
+      </div>
+      <div class="trainer-card">
+        <div class="trainer-avatar" style="background:linear-gradient(135deg,#10b981,#059669)">ML</div>
+        <h4>María López</h4>
+        <span class="trainer-esp">Yoga &amp; Pilates</span>
+        <p>Maestra de yoga certificada con formación en Hatha, Vinyasa y Pilates mat. 10 años de práctica.</p>
+        <div class="trainer-tags">
+          <span>Yoga</span><span>Pilates</span><span>Meditación</span>
+        </div>
+      </div>
+      <div class="trainer-card">
+        <div class="trainer-avatar" style="background:linear-gradient(135deg,#ef4444,#dc2626)">PM</div>
+        <h4>Pedro Martínez</h4>
+        <span class="trainer-esp">Boxeo &amp; MMA</span>
+        <p>Ex amateur de boxeo con título regional. Especialista en técnica, cardio y defensa personal.</p>
+        <div class="trainer-tags">
+          <span>Boxeo</span><span>MMA</span><span>Cardio</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PLANES ===== -->
+<section class="section bg-dark" id="planes">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Membresías</span>
+      <h2 class="section-title">Elige tu <span class="text-accent">Plan</span></h2>
+      <p class="section-sub">Tres opciones diseñadas para adaptarse a tu horario y objetivos. Todos con confirmación de asistencia vía WhatsApp.</p>
+    </div>
+    <div class="planes-grid">
+      <div class="plan-card plan-bronce">
+        <div class="plan-icon">🥉</div>
+        <h3 class="plan-name">Bronce</h3>
+        <div class="plan-horario">
+          <span class="plan-hora-label">Horario</span>
+          <span class="plan-hora">06:00 AM — 03:00 PM</span>
+          <span class="plan-hora-desc">Acceso matutino y tarde inicial</span>
+        </div>
+        <ul class="plan-features">
+          <li>✅ Acceso mañana (06:00–11:59)</li>
+          <li>✅ Funcional, Spinning, Yoga</li>
+          <li>✅ Recordatorios por WhatsApp</li>
+          <li>✅ Confirmación/cancelación online</li>
+          <li>⛔ Sin acceso a clases de tarde/noche</li>
+        </ul>
+        <div class="plan-cta">
+          <a href="#" class="btn-plan">Consultar precio</a>
+        </div>
+      </div>
+      <div class="plan-card plan-plata plan-featured">
+        <div class="plan-badge">Más popular</div>
+        <div class="plan-icon">🥈</div>
+        <h3 class="plan-name">Plata</h3>
+        <div class="plan-horario">
+          <span class="plan-hora-label">Horario</span>
+          <span class="plan-hora">12:00 PM — 07:00 PM</span>
+          <span class="plan-hora-desc">Acceso vespertino extendido</span>
+        </div>
+        <ul class="plan-features">
+          <li>✅ Acceso tarde (12:00–17:59)</li>
+          <li>✅ Boxeo, CrossFit, Pilates</li>
+          <li>✅ Recordatorios por WhatsApp</li>
+          <li>✅ Confirmación/cancelación online</li>
+          <li>⛔ Sin acceso a clases de mañana</li>
+        </ul>
+        <div class="plan-cta">
+          <a href="#" class="btn-plan btn-plan-featured">Consultar precio</a>
+        </div>
+      </div>
+      <div class="plan-card plan-oro">
+        <div class="plan-icon">🥇</div>
+        <h3 class="plan-name">Oro</h3>
+        <div class="plan-horario">
+          <span class="plan-hora-label">Horario</span>
+          <span class="plan-hora">06:00 AM — 12:00 AM</span>
+          <span class="plan-hora-desc">Acceso total ilimitado</span>
+        </div>
+        <ul class="plan-features">
+          <li>✅ Acceso completo (06:00–22:00)</li>
+          <li>✅ Todas las clases disponibles</li>
+          <li>✅ Recordatorios por WhatsApp</li>
+          <li>✅ Confirmación/cancelación online</li>
+          <li>✅ Clases nocturnas (Zumba)</li>
+        </ul>
+        <div class="plan-cta">
+          <a href="#" class="btn-plan">Consultar precio</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHATSAPP ===== -->
+<section class="section wa-section" id="whatsapp">
+  <div class="container">
+    <div class="wa-content">
+      <div class="wa-text">
+        <span class="section-tag">Sistema inteligente</span>
+        <h2 class="section-title">Confirma tu asistencia<br>por <span class="text-wa">WhatsApp</span></h2>
+        <p class="section-sub">Gestionamos tu asistencia de forma simple y directa. Sin apps adicionales, sin complicaciones.</p>
+        <div class="wa-steps">
+          <div class="wa-step">
+            <div class="wa-step-num">1</div>
+            <div class="wa-step-info">
+              <strong>Recibe el recordatorio</strong>
+              <span>Te enviamos un mensaje automático antes de tu clase con hora y detalle.</span>
+            </div>
+          </div>
+          <div class="wa-step">
+            <div class="wa-step-num">2</div>
+            <div class="wa-step-info">
+              <strong>Responde SI o NO</strong>
+              <span>Solo escribe <em>SI</em> para confirmar o <em>NO</em> para cancelar. Así de simple.</span>
+            </div>
+          </div>
+          <div class="wa-step">
+            <div class="wa-step-num">3</div>
+            <div class="wa-step-info">
+              <strong>Tu cupo queda liberado</strong>
+              <span>Al cancelar, el cupo se libera automáticamente para otro socio interesado.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="wa-chat">
+        <div class="wa-phone">
+          <div class="wa-header">
+            <div class="wa-avatar">IL</div>
+            <div>
+              <div class="wa-name">IronLab Gym</div>
+              <div class="wa-status">en línea</div>
+            </div>
+          </div>
+          <div class="wa-messages">
+            <div class="wa-msg wa-out">
+              <div class="wa-bubble wa-bubble-out">
+                Hola <strong>Carlos</strong> 🏋️<br><br>
+                Te recordamos tu clase de <strong>Funcional</strong> con <strong>Carlos Torres</strong>.<br><br>
+                📅 <strong>Mañana</strong> a las <strong>07:00 hrs</strong><br><br>
+                Para <strong>confirmar tu asistencia</strong>, responde:<br>
+                ✅ <strong>SI</strong><br><br>
+                Para <strong>cancelar</strong>, responde:<br>
+                ❌ <strong>NO</strong><br><br>
+                <em>IronLab</em> 💪
+              </div>
+              <div class="wa-time">09:00 ✓✓</div>
+            </div>
+            <div class="wa-msg wa-in">
+              <div class="wa-bubble wa-bubble-in">SI</div>
+              <div class="wa-time">09:03</div>
+            </div>
+            <div class="wa-msg wa-out">
+              <div class="wa-bubble wa-bubble-out">
+                ✅ <strong>¡Asistencia confirmada!</strong><br><br>
+                Hola <strong>Carlos</strong>, te esperamos:<br><br>
+                🏃 <strong>Funcional</strong> — Carlos Torres<br>
+                📅 Mañana a las <strong>07:00 hrs</strong><br><br>
+                ¡Nos vemos en <strong>IronLab</strong>! 🔥
+              </div>
+              <div class="wa-time">09:03 ✓✓</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-brand">
+      <span class="footer-logo">🏋️ IronLab</span>
+      <p>Tu gimnasio, tus reglas, tus resultados.</p>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="current-year"></span> Gimnasio IronLab. Todos los derechos reservados.</span>
+      <a href="dashboard.php" class="footer-admin">Panel de Administración</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Navbar scroll
+window.addEventListener('scroll', function() {
+  var nb = document.getElementById('navbar');
+  if (window.scrollY > 50) { nb.classList.add('scrolled'); }
+  else { nb.classList.remove('scrolled'); }
+});
+
+// Mobile nav toggle
+function toggleNav() {
+  document.getElementById('nav-links').classList.toggle('open');
+}
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(function(a) {
+  a.addEventListener('click', function(e) {
+    var target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.getElementById('nav-links').classList.remove('open');
+    }
+  });
+});
+
+// Set current year
+document.getElementById('current-year').textContent = new Date().getFullYear();
+
+// Particles simple
+(function() {
+  var c = document.getElementById('particles');
+  if (!c) return;
+  for (var i = 0; i < 40; i++) {
+    var p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.top = Math.random() * 100 + '%';
+    p.style.animationDelay = Math.random() * 6 + 's';
+    p.style.animationDuration = (4 + Math.random() * 4) + 's';
+    c.appendChild(p);
+  }
+})();
+</script>
+<div id="cal-toast-container" aria-live="polite"></div>
+<script src="js/calendario.js"></script>
+</body>
+</html>
